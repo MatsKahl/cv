@@ -51,7 +51,7 @@
 \setcounter{secnumdepth}{0}
 \titleformat{\section}
   {\color{accent}\large\scshape}{}{0pt}{}
-  [\vspace{-0.35ex}{\color{accent!35}\titlerule[0.6pt]}]
+  [\nobreak\vspace{0.5ex}\nobreak{\color{accent!35}\hrule height 0.6pt}\nobreak]
 \titlespacing*{\section}{0pt}{2.6ex plus 0.6ex minus 0.3ex}{1.3ex}
 
 % ---- Lists: dates in a left column, content aligned to its right -------
@@ -59,15 +59,17 @@
 \newlength{\datewidth}
 \AtBeginDocument{\settowidth{\datewidth}{2025--present\hspace{1.4em}}}
 
+% Entries are never split across pages, and lists never start a new page
+% directly after their section heading.
 \newlist{entries}{itemize}{1}
 \setlist[entries]{label={}, leftmargin=\datewidth, labelwidth=\datewidth,
   labelsep=0pt, align=left, topsep=0.2ex, partopsep=0pt, parsep=0pt,
-  itemsep=0.55ex, before=\raggedright}
+  itemsep=0.55ex, beginpenalty=10000, before={\raggedright\interlinepenalty=10000}}
 \newcommand{\entry}[2]{\item[#1]#2}
 
 \newlist{papers}{itemize}{1}
 \setlist[papers]{label={}, leftmargin=\datewidth, topsep=0.2ex,
-  partopsep=0pt, parsep=0pt, itemsep=1.1ex, before=\raggedright}
+  partopsep=0pt, parsep=0pt, itemsep=1.1ex, beginpenalty=10000, before=\raggedright}
 
 % \paper{url}{title}{coauthors or empty}{venue}
 \newcommand{\paper}[4]{\item ``\href{#1}{#2}''\if\relax\detokenize{#3}\relax\else\ (with~#3)\fi\\
@@ -143,7 +145,7 @@
 % ---- Contract research -------------------------------------------------
 \section{Contract Research and Consulting}
 \begin{entries}
-  \entry{2026--2027}{\textbf{Principal Investigator}, Art.\ 60 LOSU contract research project
+  \entry{2026--2027}{\textbf{Principal Investigator}, contract research project
     \mbox{(competition economics)} for Compass Lexecon, Universidad Carlos III de Madrid}
 \end{entries}
 
@@ -201,6 +203,8 @@
 % ---- Working papers ----------------------------------------------------
 \section{Working Papers}
 \begin{papers}
+  \item ``Does Import Origin Determine Who Pays? Import Exposure and the Cross-Country Incidence of Europe's 2022 and 2026 Diesel Shocks''\\
+    \mbox{Minor revision, \textit{Energy Economics}.}
   \paper{https://raw.githubusercontent.com/MatsKahl/spillovers/main/Kahl_Cross_Border_Competition.pdf}
     {Cross-Border Competition and Tax Pass-Through: Evidence from Germany's 2022 Fuel Tax Cut}
     {}
@@ -213,8 +217,6 @@
     {More Competition (Only) Through Greater Market Transparency? Twelve Years of the Fuel Market Transparency Agency in Germany}
     {Thomas~Wein}
     {\textit{University of Lüneburg Working Paper Series in Economics}, No.~444, 2026. \mbox{Under review.}}
-  \item ``Does Import Origin Determine Who Pays? Import Exposure and the Cross-Country Incidence of Europe's 2022 and 2026 Diesel Shocks''\\
-    \mbox{Minor revision, \textit{Energy Economics}.}
 \end{papers}
 
 % ---- Work in progress --------------------------------------------------
@@ -256,11 +258,10 @@
 % ---- Teaching ----------------------------------------------------------
 \section{Teaching Experience}
 \begin{entries}
-  \entry{2025--present}{\textbf{Universidad Carlos III de Madrid}, Lecturer (in English)\\
-    Economics I (Microeconomics); Industrial Organization}
-  \entry{2022--present}{\textbf{Verwaltungs- und Wirtschaftsakademie (VWA) and Berufsakademie (BA) Lüneburg},
-    Lecturer (in German)\\
-    own course: Macroeconomics}
+  \entry{2025--present}{\textbf{Universidad Carlos III de Madrid}\\
+    \textit{Lecturer (in English):} Economics I (Microeconomics); Industrial Organization}
+  \entry{2022--present}{\textbf{Verwaltungs- und Wirtschaftsakademie (VWA) and Berufsakademie (BA) Lüneburg}\\
+    \textit{Lecturer, own course (in German):} Macroeconomics}
   \entry{2019--2025}{\textbf{Leuphana University Lüneburg}\\
     \textit{Graduate School, own courses (M.A., in English):} Introduction to Economics for
       Non-Economists; Economics Preparatory Course; Macroeconomics\\
@@ -337,11 +338,10 @@
   {Institute of Economics\\Leuphana University Lüneburg}{thomas.wein@leuphana.de}
 
 \vspace{2.2ex}
-{\footnotesize\color{muted}Additional reference (available upon request)}\\[0.6ex]
-{\footnotesize
-\textbf{Boris Hirsch}\\
-Professor of Economics\\
-Institute of Economics, Leuphana University Lüneburg\\
-\href{mailto:boris.hirsch@leuphana.de}{boris.hirsch@leuphana.de}}
+{\small\color{muted}Additional reference (available upon request)\par}
+\vspace{0.6ex}
+\noindent
+\referee{Boris Hirsch}{Professor of Economics}
+  {Institute of Economics\\Leuphana University Lüneburg}{boris.hirsch@leuphana.de}
 
 \end{document}
