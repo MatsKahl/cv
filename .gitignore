@@ -8,3 +8,6 @@
 
 # The PDF is built and published on GitHub Pages by GitHub Actions
 *.pdf
+
+# Local backup copies
+*.bak*
